@@ -39,4 +39,4 @@ A paid 4-week validation sprint checks one workflow on a compatible robot. After
 
 ## Company
 
-[Cerulion, Inc.](https://cerulion.com) is based in Boston, MA. Raveen Kariyawasam and Lakshay Sharma are the co-founders. Backed by Y Combinator (YC S24).
+[Cerulion, Inc.](https://cerulion.com) is based in San Jose, California. Raveen Kariyawasam and Lakshay Sharma are the co-founders. Backed by Y Combinator (YC S24).
