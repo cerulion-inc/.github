@@ -2,10 +2,10 @@
 
 Cerulion turns any software team into a robotics team.
 
-Cerulion is a commercial cross-robot developer platform. If you sell inspection software for drones or 360 cameras, start with one ground robot inspection route your existing team can build.
+Cerulion is a commercial cross-robot developer platform. If you sell inspection software for drones or 360 cameras, start with [one ground robot inspection route](https://cerulion.com/use-cases/site-inspection) your existing team can build.
 
-- [Try the open-source runtime](https://github.com/cerulion-inc/cerulion). [Install v2.1.0](https://github.com/cerulion-inc/cerulion/blob/v2.1.0/docs/install.md) or read the [robot recording guides](https://cerulion.com/guides). The packaged recording and replay trial needs a free account. The ROS 2 Jazzy trial needs no account.
-- [Scope your robot workflow](mailto:founders@cerulion.com). Tell the founders which workflow you want to run and which robot you want to use.
+- [Try the open-source runtime](https://github.com/cerulion-inc/cerulion). [Install v2.1.0](https://github.com/cerulion-inc/cerulion#install) or read the [robot recording guides](https://cerulion.com/guides). The packaged recording and replay trial needs a free account. The ROS 2 Jazzy trial needs no account.
+- [Scope your robot workflow](https://cerulion.com/demo?src=github). Bring one workflow and a target robot to a 30-minute call with the founders.
 
 ## The platform
 
@@ -23,9 +23,9 @@ Cerulion is a commercial cross-robot developer platform. If you sell inspection 
 | --- | --- |
 | ROS 2 Jazzy on Linux | Validated via `rmw_cerulion`. [MoveIt 2 runs in nightly CI](https://github.com/cerulion-inc/cerulion/actions/workflows/moveit-hero.yml). |
 | Unitree Go2 | [Public runtime example](https://github.com/cerulion-inc/cerulion/tree/main/examples/go2) with velocity request clamping. The motion path has not been validated on a robot. |
-| Adapter scoping only | Boston Dynamics Spot, MiR250, Universal Robots UR10e, and custom OEM hardware are scoping targets. The public runtime ships no ready-to-use adapters for them. |
+| Adapter scoping only | Spot, MiR250, UR10e, and custom OEM hardware are scoping targets. The public runtime ships no ready-to-use adapters for them. |
 
-[Check ROS 2 and runtime compatibility](https://cerulion.com/compatibility). Site inspection is our primary focus. We also scope workflows for industrial manipulation, mobile fleets, and field service.
+[Check robot and ROS 2 compatibility](https://cerulion.com/compatibility). [Explore use cases](https://cerulion.com/use-cases) for site inspection, industrial manipulation, mobile fleets, and field service.
 
 ## Runtime benchmark
 
@@ -39,4 +39,4 @@ A paid 4-week validation sprint checks one workflow on a compatible robot. After
 
 ## Company
 
-[Cerulion, Inc.](https://cerulion.com) is based in San Jose, California. Raveen Kariyawasam and Lakshay Sharma are the co-founders. Backed by Y Combinator (YC S24).
+[Cerulion, Inc.](https://cerulion.com) is based in San Jose, California. Raveen Kariyawasam and Lakshay Sharma are the co-founders. Backed by Y Combinator (YC S24). Cerulion is an independent software company; robot names identify compatible or scoping-target hardware.
