@@ -1,0 +1,19 @@
+name: Test Linear link
+on:
+  pull_request:
+    paths:
+      - .github/workflows/*linear-link.yml
+      - tests/test_linear_link.py
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_linear_link.py

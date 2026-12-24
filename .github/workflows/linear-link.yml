@@ -1,0 +1,80 @@
+name: Linear link
+on:
+  workflow_call:
+    inputs:
+      team:
+        description: Linear team key
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Check the PR title, description and labels
+        shell: python
+        env:
+          TEAM: ${{ inputs.team }}
+        run: |
+          import json
+          import os
+          import re
+
+          if os.environ["GITHUB_EVENT_NAME"] == "merge_group":
+              # Each constituent PR has already passed its own check.
+              raise SystemExit(0)
+
+          with open(os.environ["GITHUB_EVENT_PATH"]) as event:
+              pr = json.load(event)["pull_request"]
+
+          # All authors, including bots, need a link or the exact exemption label.
+          if any(label["name"] == "no-linear" for label in pr["labels"]):
+              raise SystemExit(0)
+
+          team = os.environ["TEAM"].upper()
+          if not re.fullmatch(r"[A-Z][A-Z0-9]*", team):
+              raise SystemExit("Invalid Linear team key")
+
+          # https://linear.app/docs/github#magic-words
+          keyword = re.compile(
+              r"(?<![\w`])(?:close|closes|closed|closing|fix|fixes|fixed|fixing|"
+              r"resolve|resolves|resolved|resolving|complete|completes|completed|completing|"
+              r"implement|implements|implemented|implementing|linear\s+issue|"
+              r"ref|refs|references|part\s+of|contributes\s+to|towards?|relate[sd]\s+to)"
+              r"(?:\*\*)?:?\s+", re.I
+          )
+          # Use the target of a Markdown link, never its label or optional title.
+          markdown = re.compile(
+              r"\[[^\]\n]*\]\(\s*<?([^\s<>()]+)>?"
+              r"""(?:\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\((?:\\.|[^)\\])*\)))?\s*\)"""
+          )
+          issue = r"([a-z][a-z0-9]*)-[1-9][0-9]*"
+          reference = re.compile(
+              rf"(?:\(|<|\*\*|`)?(?:https://linear\.app/[^/\s]+/issue/{issue}(?:/[^\s,;)>]*)?|{issue})"
+              r"(?![\w/-])(?:\*\*|`|>|\))?", re.I
+          )
+          separator = re.compile(r"\s*[,;&]\s*(?:and\s+)?|\s+(?:and\s+)?", re.I)
+
+          def linked(text):
+              text = re.sub(r"<!--.*?(?:-->|\Z)|```.*?(?:```|\Z)", " ", text, flags=re.S)
+              text = markdown.sub(r"\1", text)
+              for word in keyword.finditer(text):
+                  pos = word.end()
+                  while match := reference.match(text, pos):
+                      if (match[1] or match[2]).upper() == team:
+                          return True
+                      sep = separator.match(text, match.end())
+                      if not sep:
+                          break
+                      pos = sep.end()
+              return False
+
+          if not (linked(pr["title"]) or linked(pr["body"] or "")):
+              print(f"::error title=Linear link::Add 'Fixes {team}-<number>' for completion "
+                    f"or 'Refs {team}-<number>' for partial work in the title or description. "
+                    "If no issue applies, use the no-linear label. This includes bots.")
+              raise SystemExit(1)
