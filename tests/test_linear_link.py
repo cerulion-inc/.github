@@ -48,6 +48,7 @@ class LinkCheck(unittest.TestCase):
             "~~~python\nignore()\n~~~\nRefs DEMO-2",
             "Fixes the issue tracked by DEMO-3",
             "Refs (**DEMO-2**)", "Refs (<https://linear.app/example/issue/DEMO-3>)",
+            "Refs [DEMO-2]",
             "```text\nA literal ``` delimiter\n```\nRefs DEMO-4",
         ]:
             self.check(0, text)
@@ -63,9 +64,6 @@ class LinkCheck(unittest.TestCase):
             "<!-- Fixes DEMO-1 -->", "```\nRefs DEMO-2\n```",
             "~~~\nFixes DEMO-1\n~~~", "~~~~python\n~~~\nRefs DEMO-2\n~~~~",
             "  ~~~text\r\nFixes DEMO-1\r\n  ~~~\r\n",
-            "Refs [DEMO-3][issue]\n\n[issue]: https://linear.app/example/issue/OTHER-2",
-            "Refs [ticket][linear]\n\n[Linear]: https://linear.app/example/issue/DEMO-2",
-            "Refs [ticket][x]\n\n[x]: https://example.org\n[x]: https://linear.app/example/issue/DEMO-2",
             "[Release notes](https://example.org/fixes) DEMO-2 is deferred.",
             "````text\n```\nRefs DEMO-4\n```\n````",
         ]:

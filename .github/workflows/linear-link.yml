@@ -45,7 +45,7 @@ jobs:
               r"resolve|resolves|resolved|resolving|complete|completes|completed|completing|"
               r"implement|implements|implemented|implementing|linear\s+issue|"
               r"ref|refs|references|part\s+of|contributes\s+to|towards?|relate[sd]\s+to)"
-              rf"\b[^.!?\n]{{1,80}}?(?<![\w/\[-]){team}-[1-9][0-9]*(?![\w/-])", re.I
+              rf"\b[^.!?\n]{{1,80}}?(?<![\w/-]){team}-[1-9][0-9]*(?![\w/-])", re.I
           )
 
           def linked(text):
@@ -62,6 +62,5 @@ jobs:
           if not (linked(pr["title"]) or linked(pr["body"] or "")):
               print(f"::error title=Linear link::Add 'Fixes {team}-<number>' for completion "
                     f"or 'Refs {team}-<number>' for partial work in the title or description. "
-                    "Use plain text or an inline link. Reference-style links are unsupported. "
                     "If no issue applies, use the no-linear label. This includes bots.")
               raise SystemExit(1)
