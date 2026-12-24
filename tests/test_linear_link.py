@@ -44,6 +44,10 @@ class LinkCheck(unittest.TestCase):
             r'Refs [a](OPS-1 "t \" x"), [b](DEMO-2)',
             "Refs OPS-4. Contributes to DEMO-1", "Refs OPS-1, OPS-2, and DEMO-3",
             "Fixes OPS-1 & DEMO-3", "Related to: OPS-1; DEMO-4", "Refs OPS-1 DEMO-2",
+            "Refs [ticket][linear]\n\n[Linear]: https://linear.app/example/issue/DEMO-2",
+            "Fixes [one [nested] label](https://linear.app/example/issue/DEMO-2/v(2))",
+            "~~~python\nignore()\n~~~\nRefs DEMO-2",
+            "Fixes the issue tracked by DEMO-3",
         ]:
             self.check(0, text)
 
@@ -56,6 +60,9 @@ class LinkCheck(unittest.TestCase):
             "Refs [DEMO-1](https://linear.app/example/issue/OPS-1)",
             "Refs [other](OPS-1 (DEMO-1))", "Refs [DEMO-1](https://example.org/DEMO-1)",
             "<!-- Fixes DEMO-1 -->", "```\nRefs DEMO-2\n```",
+            "~~~\nFixes DEMO-1\n~~~", "~~~~python\n~~~\nRefs DEMO-2\n~~~~",
+            "  ~~~text\r\nFixes DEMO-1\r\n  ~~~\r\n",
+            "Refs [DEMO-3][issue]\n\n[issue]: https://linear.app/example/issue/OTHER-2",
         ]:
             self.check(1, text)
 
