@@ -45,17 +45,13 @@ jobs:
               r"resolve|resolves|resolved|resolving|complete|completes|completed|completing|"
               r"implement|implements|implemented|implementing|linear\s+issue|"
               r"ref|refs|references|part\s+of|contributes\s+to|towards?|relate[sd]\s+to)"
-              rf"\b[^.!?\n]{{1,80}}?(?<![\w/-]){team}-[1-9][0-9]*(?![\w/-])", re.I
+              rf"\b[^.!?\n]{{1,80}}?(?<![\w/\[-]){team}-[1-9][0-9]*(?![\w/-])", re.I
           )
 
           def linked(text):
               # Ignore examples and hidden template instructions.
               text = re.sub(r"(?ms)^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[~`]*[ \t]*\r?$|\Z)", "", text)
               text = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.S)
-              definitions = {k.casefold(): v for k, v in re.findall(
-                  r"(?m)^ {0,3}\[([^\]\n]+)\]:\s*<?([^\s>]+)", text)}
-              text = re.sub(r"\[[^\n]*?\]\[([^\]\n]+)\]",
-                            lambda m: definitions.get(m[1].casefold(), m[0]), text)
               # Keep link targets, not Markdown labels or optional titles.
               text = re.sub(r"\[[^\n]*?\]\(\s*<?([^\s>]+?)>?(?:\s+[^\n]*?)?\)", r"\1", text)
               # Count the issue in a Linear URL, not IDs in its workspace or slug.
@@ -66,5 +62,6 @@ jobs:
           if not (linked(pr["title"]) or linked(pr["body"] or "")):
               print(f"::error title=Linear link::Add 'Fixes {team}-<number>' for completion "
                     f"or 'Refs {team}-<number>' for partial work in the title or description. "
+                    "Use plain text or an inline link. Reference-style links are unsupported. "
                     "If no issue applies, use the no-linear label. This includes bots.")
               raise SystemExit(1)
