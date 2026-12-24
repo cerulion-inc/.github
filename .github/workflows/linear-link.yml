@@ -41,7 +41,7 @@ jobs:
 
           # https://linear.app/docs/github#magic-words
           link = re.compile(
-              r"(?<![\w`])(?:close|closes|closed|closing|fix|fixes|fixed|fixing|"
+              r"(?<![\w`/])(?:close|closes|closed|closing|fix|fixes|fixed|fixing|"
               r"resolve|resolves|resolved|resolving|complete|completes|completed|completing|"
               r"implement|implements|implemented|implementing|linear\s+issue|"
               r"ref|refs|references|part\s+of|contributes\s+to|towards?|relate[sd]\s+to)"
